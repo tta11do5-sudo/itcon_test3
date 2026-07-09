@@ -291,8 +291,10 @@ export default function AboutSection({ config, histories }: AboutSectionProps) {
                     <div>
                       <h5 className="text-sm font-bold text-slate-800">승용차 및 주차 등록</h5>
                       <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                        네비게이션에 <strong>'아이에스비즈타워 양평'</strong> 혹은 주소 검색.<br/>
-                        건물 내 쾌적한 주차공간이 마련되어 있으며, 방문객 주차 무료 지원이 가능합니다. (본사 방문 수속 시 말씀해 주시면 주차 등록을 해 드립니다.)
+                        네비게이션에 <strong>주소 혹은 아이에스비즈타워1차</strong> 검색.<br/>
+                        건물 내 쾌적한 주차 공간이 마련되어 있으며,<br/>
+                        방문객 주차는 <strong>1시간 무료 지원</strong>이 가능합니다.<br/>
+                        (본사 방문시 말씀해 주시면 주차 등록 해드립니다.)
                       </p>
                     </div>
                   </div>
