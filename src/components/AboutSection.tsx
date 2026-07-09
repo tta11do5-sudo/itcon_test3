@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { 
-  History, Map, Navigation, Train, Bus, Car, Copy, Check, ExternalLink, Award, Users2, Shield, Calendar, Building2 
+  History, Map, Navigation, Train, Bus, Car, Copy, Check, ExternalLink, Award, Users2, Shield, Calendar, Building2, ArrowRight
 } from 'lucide-react';
 import { SiteConfig, CompanyHistory } from '../types';
 
@@ -188,103 +188,83 @@ export default function AboutSection({ config, histories }: AboutSectionProps) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            {/* Beautiful schematic map simulation panel */}
-            <div className="col-span-1 lg:col-span-7 bg-blue-50/20 border border-slate-200/80 rounded-2xl p-6 flex flex-col justify-between min-h-[340px] relative overflow-hidden">
+            {/* Real Interactive Map Panel with Korean Local Map Integrations */}
+            <div className="col-span-1 lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between min-h-[420px] shadow-sm relative overflow-hidden">
               
-              {/* Illustrated Grid and Roads */}
-              <div className="absolute inset-0 z-0 opacity-40 pointer-events-none">
-                <div className="absolute top-[25%] left-0 right-0 h-10 bg-slate-200/60 rotate-2 border-y border-slate-300" />
-                <div className="absolute top-0 bottom-0 left-[60%] w-12 bg-slate-200/60 -rotate-12 border-x border-slate-300" />
-                
-                {/* Simulated Subway Line 9 */}
-                <div className="absolute bottom-[20%] left-0 right-0 h-2 bg-emerald-500/50" />
-                <div className="absolute bottom-[20%] left-[25%] w-4 h-4 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[8px] text-white font-bold font-sans">9</div>
-                <div className="absolute bottom-[20%] left-[75%] w-4 h-4 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[8px] text-white font-bold font-sans">9</div>
+              {/* Map Title Header */}
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+                <div className="flex items-center space-x-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="text-xs font-bold text-slate-700">실시간 지도 (아이에스BIZ타워 1차)</span>
+                </div>
+                <div className="text-[11px] font-medium text-slate-400">
+                  9호선 선유도역 7번 출구 도보 3분
+                </div>
               </div>
 
-              {/* Map Information overlay */}
-              <div className="relative z-10 space-y-4">
-                <div className="inline-flex items-center space-x-1.5 bg-white border border-slate-100 px-3 py-1 rounded-full shadow-xs">
-                  <Navigation className="w-3.5 h-3.5 text-blue-600 fill-current animate-bounce" />
-                  <span className="text-[11px] font-bold text-slate-700">ITCON 본사 (아이에스BIZ타워 26층)</span>
-                </div>
-                
-                {/* Visual landmark nodes */}
-                <div className="relative w-full h-44 flex items-center justify-center">
-                  
-                  {/* Target HQ */}
-                  <div className="absolute top-[35%] left-[55%] z-20 text-center">
-                    <div 
-                      className="w-12 h-12 rounded-full flex items-center justify-center text-white shadow-lg animate-soft-pulse mx-auto border-2 border-white"
-                      style={{ backgroundColor: config.primaryColor }}
-                    >
-                      <Building2 className="w-6 h-6" />
-                    </div>
-                    <p className="text-xs font-black text-slate-800 bg-white border border-slate-200 shadow-sm px-2 py-0.5 rounded-md mt-1.5 inline-block">
-                      아이에스BIZ타워 2601호
-                    </p>
-                  </div>
-
-                  {/* Stations */}
-                  <div className="absolute bottom-[18%] left-[20%] z-10 text-center">
-                    <div className="w-8 h-8 rounded-lg bg-emerald-500 text-white flex items-center justify-center font-bold text-[10px] mx-auto border border-white">
-                      선유도
-                    </div>
-                    <p className="text-[10px] font-bold text-slate-500 mt-1">9호선 5번출구 (도보 7분)</p>
-                  </div>
-
-                  <div className="absolute bottom-[18%] left-[70%] z-10 text-center">
-                    <div className="w-8 h-8 rounded-lg bg-indigo-500 text-white flex items-center justify-center font-bold text-[10px] mx-auto border border-white">
-                      양평역
-                    </div>
-                    <p className="text-[10px] font-bold text-slate-500 mt-1">5호선 2번출구 (도보 10분)</p>
-                  </div>
-                </div>
+              {/* Map Frame Container */}
+              <div className="w-full grow h-[260px] rounded-xl overflow-hidden border border-slate-150 relative bg-slate-50 shadow-inner">
+                <iframe
+                  src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EC%92%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%8F%89%EB%A1%9C21%EA%B8%B8%2026%20%EC%95%84%EC%9D%B4%EC%97%90%EC%8A%A4%EB%B9%84%EC%A6%88%ED%83%80%EC%9B%8C&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                  className="w-full h-full border-0"
+                  allowFullScreen
+                  loading="lazy"
+                  title="(주)아이티콘 본사 위치"
+                />
               </div>
 
               {/* Real Map Outbound Buttons */}
-              <div className="relative z-10 flex flex-wrap items-center gap-3 pt-4 border-t border-slate-100">
+              <div className="flex flex-wrap items-center gap-2 pt-3.5 mt-3 border-t border-slate-100">
                 <a
                   id="kakao-map-view-btn"
                   href={`https://map.kakao.com/?q=${encodeURIComponent(addressText)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-[#FEE500] hover:bg-[#FCE000] text-gray-900 font-bold text-xs transition-colors cursor-pointer shadow-xs"
+                  className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl bg-[#FEE500] hover:bg-[#FCE000] text-slate-900 font-bold text-xs transition-all cursor-pointer shadow-xs"
                 >
-                  <ExternalLink className="w-4 h-4" />
-                  <span>카카오맵에서 실시간 위치 보기</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                  <span>카카오맵 위치</span>
                 </a>
                 <a
                   id="kakao-map-route-btn"
-                  href="https://map.kakao.com/link/to/ITCON,37.5372,126.8922"
+                  href="https://map.kakao.com/link/to/(주)아이티콘,37.538556,126.891334"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors cursor-pointer shadow-xs"
+                  className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl bg-[#FEE500]/20 hover:bg-[#FEE500]/35 text-amber-950 font-bold text-xs transition-all cursor-pointer border border-[#FEE500]/55"
                 >
-                  <Navigation className="w-4 h-4" />
-                  <span>카카오맵 스마트 길찾기</span>
+                  <Navigation className="w-3.5 h-3.5 text-[#e69d00] shrink-0" />
+                  <span>카카오 빠른길찾기</span>
+                </a>
+                <a
+                  id="naver-map-view-btn"
+                  href={`https://map.naver.com/v5/search/${encodeURIComponent(addressText)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center space-x-1.5 px-3.5 py-2.5 rounded-xl bg-[#03C75A] hover:bg-[#02b350] text-white font-bold text-xs transition-all cursor-pointer shadow-xs ml-auto"
+                >
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                  <span>네이버 지도 위치</span>
                 </a>
               </div>
             </div>
 
             {/* Travel Directions Sidebar Guide */}
-            <div className="col-span-1 lg:col-span-5 bg-slate-50 border border-slate-100 rounded-2xl p-6 flex flex-col justify-between">
+            <div className="col-span-1 lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-6 flex flex-col justify-between">
               <div className="space-y-6">
                 <h4 className="text-lg font-bold text-slate-800 tracking-tight border-b border-slate-200 pb-2.5">
-                  상세 교통 안내 자료
+                  상세 교통 안내
                 </h4>
 
                 <div className="space-y-5">
                   {/* Subway */}
                   <div className="flex items-start space-x-3">
-                    <div className="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
                       <Train className="w-4 h-4" />
                     </div>
                     <div>
                       <h5 className="text-sm font-bold text-slate-800">지하철 이용 시</h5>
-                      <p className="text-xs text-slate-500 mt-1 leading-relaxed">
-                        <strong className="text-emerald-600 font-bold">9호선 선유도역 5번 출구</strong>에서 나와 400m 직진 후, 사거리에서 우회전하여 150m (도보 약 7분 소요)<br/>
-                        <strong className="text-indigo-600 font-bold">5호선 양평역 2번 출구</strong>에서 관악고등학교 방면 600m 직진 (도보 약 10분 소요)
+                      <p className="text-xs text-slate-500 mt-1.5 leading-relaxed">
+                        <strong className="text-amber-600 font-bold bg-amber-50 border border-amber-100 px-1.5 py-0.5 rounded-md">9호선 선유도역 7번 출구</strong>에서 나와서 그대로 <strong className="text-slate-800 font-bold">직진</strong>하시면 도보 약 <strong className="text-slate-800 font-bold">3분</strong> 거리에 위치하고 있습니다.
                       </p>
                     </div>
                   </div>
@@ -298,21 +278,21 @@ export default function AboutSection({ config, histories }: AboutSectionProps) {
                       <h5 className="text-sm font-bold text-slate-800">시내버스 이용 시</h5>
                       <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                         <strong>한신아파트/선유도역 정류장 하차:</strong> 지선 7612, 간선 603, 일반 70-2번<br/>
-                        <strong>관악고등학교 정류장 하차:</strong> 지선 5620, 6637번
+                        <strong>선유도역/롯데제과 정류장 하차:</strong> 지선 5620, 6637번
                       </p>
                     </div>
                   </div>
 
                   {/* Car */}
                   <div className="flex items-start space-x-3">
-                    <div className="w-8 h-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 mt-0.5">
                       <Car className="w-4 h-4" />
                     </div>
                     <div>
                       <h5 className="text-sm font-bold text-slate-800">승용차 및 주차 등록</h5>
                       <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                         네비게이션에 <strong>'아이에스비즈타워 양평'</strong> 혹은 주소 검색.<br/>
-                        건물 내 지하 1층부터 지하 4층까지 완비된 여유로운 주차 공간을 무료로 제공합니다. (방문 수속 시 안내데스크 또는 당사 2601호에서 무료 주차 등록 가능)
+                        건물 내 쾌적한 주차공간이 마련되어 있으며, 방문객 주차 무료 지원이 가능합니다. (본사 방문 수속 시 말씀해 주시면 주차 등록을 해 드립니다.)
                       </p>
                     </div>
                   </div>
